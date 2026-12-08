@@ -158,10 +158,11 @@ const describe = (value: string): string => {
   return `${value.length} characters${looks}`
 }
 
-// The names a command expands: `$NAME` and `${NAME...}`, not a bare mention.
+// The names a command expands: `$NAME`, `${NAME...}` and `${#NAME}`, not a
+// bare mention.
 const expanded = (command: string): string[] =>
   [...vault.keys()].filter(name =>
-    new RegExp(`\\$(?:${name}(?![A-Za-z0-9_])|\\{${name}[^A-Za-z0-9_])`).test(command),
+    new RegExp(`\\$(?:${name}|\\{[#!]?${name})(?![A-Za-z0-9_])`).test(command),
   )
 
 // The name a value goes under: its own if it is stored already, else the one

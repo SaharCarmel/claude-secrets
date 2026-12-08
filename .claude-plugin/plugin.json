@@ -1,0 +1,11 @@
+{
+  "name": "secrets",
+  "version": "0.2.0",
+  "description": "Give Claude a key or token without showing it: a pasted secret is caught before the model reads it, stored under a name, used in Bash by that name, and masked in what the transcript keeps.",
+  "license": "MIT",
+  "author": {
+    "name": "Sahar Carmel"
+  },
+  "homepage": "https://github.com/SaharCarmel/claude-secrets",
+  "repository": "https://github.com/SaharCarmel/claude-secrets"
+}

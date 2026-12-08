@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-secrets",
+  "description": "Claude Secrets: give Claude a key or token without it entering the conversation.",
+  "owner": {
+    "name": "Sahar Carmel"
+  },
+  "plugins": [
+    {
+      "name": "secrets",
+      "source": "./",
+      "description": "Catches a pasted secret before the model reads it, stores it under a name, lets Bash use it by that name, and masks it in what the transcript keeps.",
+      "version": "0.2.0",
+      "category": "security"
+    }
+  ]
+}

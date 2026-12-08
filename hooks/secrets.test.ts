@@ -148,9 +148,13 @@ test('a command gets a secret only by expanding its name', async ($, on) => {
   )
   expect(ran[1]).toBe('echo RAILWAY_TOKEN is set # RAILWAY_TOKEN')
 
+  // The length form expands the name too.
+  await $.tool.call({ tool: 'Bash', command: 'echo ${#RAILWAY_TOKEN}' })
+  expect(ran[2]?.startsWith('export RAILWAY_TOKEN=')).toBe(true)
+
   // Sent again as the mod rewrote it, it runs unchanged.
   await $.tool.call({ tool: 'Bash', command: ran[0] ?? '' })
-  expect(ran[2]).toBe(ran[0])
+  expect(ran[3]).toBe(ran[0])
 })
 
 test('the secrets folder is closed to tools', async ($, on) => {

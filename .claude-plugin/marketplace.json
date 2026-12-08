@@ -10,7 +10,7 @@
       "name": "secrets",
       "source": "./",
       "description": "Catches a pasted secret before the model reads it, stores it under a name, lets Bash use it by that name, and masks it in what the transcript keeps.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "category": "security"
     }
   ]
